@@ -51,7 +51,7 @@ const SECTIONS = [
 
 export default function AboutPage() {
     return (
-        <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
+        <div className="flex min-h-screen flex-col bg-background text-foreground">
             <Navbar />
 
             <section className="bg-gradient-to-br from-blue-600 to-blue-800 text-white py-20 px-6 text-center">

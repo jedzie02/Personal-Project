@@ -28,7 +28,7 @@ export default async function MyBookingsPage({
     ]);
 
     return (
-        <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
+        <div className="min-h-screen flex flex-col bg-background text-foreground">
             <Navbar />
 
             <main className="flex-1 mx-auto w-full max-w-2xl px-4 py-8 sm:py-10">

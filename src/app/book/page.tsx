@@ -58,12 +58,12 @@ export default async function BookPage({ searchParams }: PageProps) {
         );
 
     return (
-        <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
+        <div className="flex min-h-screen flex-col bg-background text-foreground">
             <Navbar />
 
             <main className="flex-1 flex flex-col">
                 {/* How It Works: 3 Simple Steps */}
-                <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200/70 dark:border-slate-800/80 bg-slate-900/40">
+                <section className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 border-b border-slate-200/70 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/40">
                     <div className="mx-auto max-w-4xl text-center">
                         <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl text-slate-900 dark:text-white">
                             Book a court in 3 simple steps

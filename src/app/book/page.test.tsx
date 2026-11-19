@@ -63,6 +63,8 @@ describe("BookPage", () => {
 
         // Header / Navbar
         expect(html).toContain("DinkSync Nav");
+        expect(html).toContain("flex min-h-screen flex-col bg-background text-foreground");
+        expect(html).not.toContain("flex-col bg-slate-950");
 
         // 3-step guide
         expect(html).toContain("Book a court in 3 simple steps");

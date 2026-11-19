@@ -329,16 +329,16 @@ export default function BookingGrid({
         });
 
         return (
-            <div className="w-full bg-slate-900/90 rounded-2xl border border-slate-800 p-8 sm:p-12 text-center flex flex-col items-center justify-center space-y-4 shadow-xl">
-                <div className="size-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center shadow-inner">
+            <div className="w-full bg-white dark:bg-slate-900/90 rounded-2xl border border-slate-200 dark:border-slate-800 p-8 sm:p-12 text-center flex flex-col items-center justify-center space-y-4 shadow-sm">
+                <div className="size-16 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center shadow-inner">
                     <CalendarX className="size-8 stroke-[1.75]" />
                 </div>
                 <div className="space-y-1.5 max-w-md">
-                    <h3 className="text-xl font-bold text-white tracking-tight">
+                    <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">
                         Facility Closed on this Date
                     </h3>
-                    <p className="text-sm text-slate-400 leading-relaxed">
-                        DinkSync is marked as <strong className="text-slate-200">Closed</strong> on <strong className="text-slate-200">{formattedDate}</strong> in facility operating hours. Court reservations are unavailable for this day.
+                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        DinkSync is marked as <strong className="text-slate-900 dark:text-slate-200">Closed</strong> on <strong className="text-slate-900 dark:text-slate-200">{formattedDate}</strong> in facility operating hours. Court reservations are unavailable for this day.
                     </p>
                 </div>
                 <div className="pt-2 flex flex-wrap items-center justify-center gap-3">

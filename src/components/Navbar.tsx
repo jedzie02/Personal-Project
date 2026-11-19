@@ -395,8 +395,8 @@ export function Navbar() {
     const isActive = activeNav === key;
     return `text-xs px-4 py-1.5 rounded-full transition-all ${
       isActive
-        ? "font-semibold text-white bg-slate-800 shadow-none"
-        : "font-medium text-slate-400 hover:text-white hover:bg-slate-800/60"
+        ? "font-semibold text-slate-900 dark:text-white bg-white dark:bg-slate-800 shadow-2xs"
+        : "font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60"
     }`;
   };
 
@@ -404,16 +404,16 @@ export function Navbar() {
     const isActive = activeNav === key;
     return `w-full text-xs py-2 px-3 rounded-xl cursor-pointer transition-colors ${
       isActive
-        ? "font-semibold text-white bg-slate-800"
+        ? "font-semibold text-blue-700 dark:text-white bg-blue-50 dark:bg-slate-800"
         : "font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60"
     }`;
   };
 
   return (
-    <header className="flex items-center w-full px-4 sm:px-6 py-3 bg-slate-950/90 backdrop-blur-md border-b border-slate-800/80 sticky top-0 z-50">
+    <header className="flex items-center w-full px-4 sm:px-6 py-3 bg-[#FAF8F5]/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 sticky top-0 z-50">
       {/* Left: Brand */}
       <div className="flex-1 flex justify-start">
-        <Link href="/" className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-white group">
+        <Link href="/" className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900 dark:text-white group">
           <DinkSyncLogoMark
             className="size-9 rounded-xl group-hover:scale-105 transition-transform"
             svgClassName="size-6"
@@ -423,7 +423,7 @@ export function Navbar() {
       </div>
 
       {/* Center: Navigation Links */}
-      <nav className="hidden sm:flex items-center gap-1 bg-slate-900/80 p-1 rounded-full border border-slate-800/80" aria-label="Primary navigation">
+      <nav className="hidden sm:flex items-center gap-1 bg-slate-100/90 dark:bg-slate-900/80 p-1 rounded-full border border-slate-200/80 dark:border-slate-800/80" aria-label="Primary navigation">
         <Link
           href="/"
           onClick={handleHomeClick}

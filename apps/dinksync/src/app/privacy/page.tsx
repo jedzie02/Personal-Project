@@ -42,7 +42,7 @@ const sections = [
 
 export default function PrivacyPage() {
     return (
-        <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
+        <div className="flex min-h-screen flex-col bg-background text-foreground">
             <Navbar />
 
             <main className="flex-1 w-full max-w-4xl mx-auto px-4 py-12 sm:px-6 lg:px-8">

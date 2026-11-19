@@ -147,7 +147,7 @@ export function Sidebar() {
   return (
     <>
       {/* Mobile top bar */}
-      <div className="md:hidden flex items-center justify-between px-4 py-3 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40">
+      <div className="md:hidden flex items-center justify-between px-4 py-3 bg-sidebar dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40">
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -183,7 +183,7 @@ export function Sidebar() {
         aria-modal={open ? "true" : undefined}
         aria-label="Admin Navigation"
         className={cn(
-          "fixed inset-y-0 left-0 z-50 h-screen w-64 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 select-none transition-transform duration-200",
+          "fixed inset-y-0 left-0 z-50 h-screen w-64 flex flex-col border-r border-slate-200 dark:border-slate-800 bg-sidebar dark:bg-slate-950 select-none transition-transform duration-200",
           "md:sticky md:top-0 md:translate-x-0 md:shrink-0",
           open ? "translate-x-0 shadow-2xl" : "-translate-x-full md:translate-x-0"
         )}
