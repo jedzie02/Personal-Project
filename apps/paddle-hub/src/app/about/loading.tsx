@@ -21,11 +21,11 @@ export default function AboutLoading() {
 
             <main className="flex-1">
                 {/* Hero Section */}
-                <section className="py-20 px-4 sm:px-6 lg:px-8 text-center bg-gradient-to-b from-slate-900 to-slate-950">
+                <section className="py-20 px-4 sm:px-6 lg:px-8 text-center bg-gradient-to-b from-slate-50 to-background dark:from-slate-900 dark:to-slate-950">
                     <div className="max-w-3xl mx-auto space-y-4">
                         <Skeleton className="h-4 w-36 mx-auto rounded-full bg-blue-950" />
                         <Skeleton className="h-12 w-3/4 mx-auto rounded-xl bg-slate-200 dark:bg-slate-800" />
-                        <Skeleton className="h-5 w-2/3 mx-auto rounded-lg bg-slate-200/ dark:bg-slate-800/" />
+                        <Skeleton className="h-5 w-2/3 mx-auto rounded-lg bg-slate-200/60 dark:bg-slate-800/60" />
                     </div>
                 </section>
 
@@ -52,10 +52,10 @@ export default function AboutLoading() {
                 </section>
 
                 {/* Bottom CTA Banner */}
-                <section className="py-16 px-4 bg-slate-50/ dark:bg-slate-900/ border-t border-slate-200 dark:border-slate-800 text-center">
+                <section className="py-16 px-4 bg-slate-50/60 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800 text-center">
                     <div className="max-w-xl mx-auto space-y-4">
                         <Skeleton className="h-8 w-64 mx-auto rounded-xl bg-slate-200 dark:bg-slate-800" />
-                        <Skeleton className="h-4 w-80 max-w-full mx-auto rounded-md bg-slate-200/ dark:bg-slate-800/" />
+                        <Skeleton className="h-4 w-80 max-w-full mx-auto rounded-md bg-slate-200/60 dark:bg-slate-800/60" />
                         <Skeleton className="h-12 w-44 mx-auto rounded-full bg-blue-900/80" />
                     </div>
                 </section>

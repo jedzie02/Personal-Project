@@ -3,7 +3,11 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import LandingLoading from "./loading";
 import BookLoading from "@/app/book/loading";
+import AboutLoading from "@/app/about/loading";
+import ConfirmBookingSkeleton from "@/app/confirm-booking/ConfirmBookingSkeleton";
 import { BookingGridSkeleton } from "@/components/booking/BookingGridSkeleton";
+import fs from "fs";
+import path from "path";
 
 vi.mock("@/components/Navbar", () => ({
     Navbar: () => <header data-testid="mock-navbar">Navbar</header>,
@@ -64,5 +68,25 @@ describe("BookLoading", () => {
 
         // /book loading MUST contain BookingGridSkeleton
         expect(findElement(tree, BookingGridSkeleton)).toBe(true);
+    });
+
+    it("renders skeletons without malformed trailing-slash opacity classes and preserves Paddle Hub tenant copy", () => {
+        const aboutHtml = renderToStaticMarkup(AboutLoading());
+        const confirmHtml = renderToStaticMarkup(<ConfirmBookingSkeleton />);
+
+        expect(aboutHtml).not.toContain("bg-slate-200/ ");
+        expect(aboutHtml).not.toContain("bg-slate-50/ ");
+        expect(aboutHtml).toContain("bg-slate-200/60");
+        expect(aboutHtml).toContain("bg-slate-50/60");
+        expect(aboutHtml).not.toContain("from-slate-900 to-slate-950");
+        expect(confirmHtml).not.toContain("bg-slate-50/ ");
+        expect(confirmHtml).not.toContain("bg-slate-200/ ");
+
+        const paddleHubLanding = fs.readFileSync(
+            path.resolve(process.cwd(), "apps/paddle-hub/src/app/(public)/page.tsx"),
+            "utf8"
+        );
+        expect(paddleHubLanding).toContain("Paddle Hub");
+        expect(paddleHubLanding).toContain("bg-background text-foreground");
     });
 });

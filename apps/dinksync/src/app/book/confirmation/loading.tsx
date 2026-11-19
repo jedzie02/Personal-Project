@@ -38,7 +38,7 @@ export default function ConfirmationLoading() {
                 </div>
 
                 {/* Footer Buttons */}
-                <div className="p-6 bg-slate-50/ dark:bg-slate-950/ border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-3">
+                <div className="p-6 bg-slate-50/70 dark:bg-slate-950/70 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row gap-3">
                     <Skeleton className="h-11 flex-1 rounded-xl bg-slate-200 dark:bg-slate-800" />
                     <Skeleton className="h-11 flex-1 rounded-xl bg-blue-900/80" />
                 </div>

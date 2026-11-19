@@ -6,14 +6,14 @@ export default function BookReviewLoading() {
             {/* Title */}
             <div className="space-y-1.5">
                 <Skeleton className="h-8 w-56 rounded-lg bg-slate-200 dark:bg-slate-800" />
-                <Skeleton className="h-4 w-72 max-w-full rounded-md bg-slate-200/ dark:bg-slate-800/" />
+                <Skeleton className="h-4 w-72 max-w-full rounded-md bg-slate-200/60 dark:bg-slate-800/60" />
             </div>
 
             {/* Summary Details Card */}
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-xs space-y-4">
                 <Skeleton className="h-5 w-32 bg-slate-200 dark:bg-slate-800 rounded" />
 
-                <div className="divide-y divide-slate-800 space-y-3 pt-1">
+                <div className="divide-y divide-slate-200 dark:divide-slate-800 space-y-3 pt-1">
                     {[
                         { label: "Court", valWidth: "w-24" },
                         { label: "Date", valWidth: "w-28" },
@@ -29,7 +29,7 @@ export default function BookReviewLoading() {
                 </div>
 
                 <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex justify-between items-center">
-                    <span className="text-sm font-semibold text-slate-200">Total Price</span>
+                    <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">Total Price</span>
                     <Skeleton className="h-7 w-24 bg-blue-900/60 rounded-lg" />
                 </div>
             </div>

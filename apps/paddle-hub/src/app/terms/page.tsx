@@ -3,25 +3,25 @@ import Link from "next/link";
 import { ArrowLeft, FileText, Mail, Calendar, ChevronRight } from "lucide-react";
 
 export const metadata = {
-    title: "Terms of Use – DinkSync",
-    description: "Guidelines, court etiquette, cancellation rules, and booking policies for DinkSync courts.",
+    title: "Terms of Use – Paddle Hub",
+    description: "Guidelines, court etiquette, cancellation rules, and booking policies for Paddle Hub courts.",
 };
 
 const sections = [
     {
         id: "acceptance",
         title: "1. Acceptance of Terms",
-        body: "By accessing or reserving courts through DinkSync, you agree to comply with and be bound by these terms. If you disagree with any portion of these conditions, please refrain from submitting reservations.",
+        body: "By accessing or reserving courts through Paddle Hub, you agree to comply with and be bound by these terms. If you disagree with any portion of these conditions, please refrain from submitting reservations.",
     },
     {
         id: "booking-payments",
         title: "2. Reservations & Payment Verification",
-        body: "Court time slots are temporarily reserved during cart checkout and officially confirmed only upon submission of a valid, authentic GCash reference number. DinkSync reserves the explicit right to void and reopen reservations associated with invalid, fraudulent, or duplicated payment references.",
+        body: "Court time slots are temporarily reserved during cart checkout and officially confirmed only upon submission of a valid, authentic GCash reference number. Paddle Hub reserves the explicit right to void and reopen reservations associated with invalid, fraudulent, or duplicated payment references.",
     },
     {
         id: "cancellations-refunds",
         title: "3. Cancellations & Rescheduling Policy",
-        body: "Rescheduling requests or cancellations must be communicated to venue management via play@dinksync.com at least 24 hours prior to the scheduled slot start time. Due to court capacity constraints, cancellations submitted within 24 hours of play or no-shows are non-refundable.",
+        body: "Rescheduling requests or cancellations must be communicated to venue management via support@paddlehub.ph at least 24 hours prior to the scheduled slot start time. Due to court capacity constraints, cancellations submitted within 24 hours of play or no-shows are non-refundable.",
     },
     {
         id: "court-rules-conduct",
@@ -31,7 +31,7 @@ const sections = [
     {
         id: "liability-assumption-risk",
         title: "5. Health, Safety & Limitation of Liability",
-        body: "Pickleball is an active athletic sport with inherent physical risks. Players participate voluntarily at their own discretion and assume full responsibility for their personal health and safety. DinkSync and venue partners disclaim liability for accidental personal injury, equipment loss, or property damage occurring on premises.",
+        body: "Pickleball is an active athletic sport with inherent physical risks. Players participate voluntarily at their own discretion and assume full responsibility for their personal health and safety. Paddle Hub and venue partners disclaim liability for accidental personal injury, equipment loss, or property damage occurring on premises.",
     },
     {
         id: "facility-maintenance-weather",
@@ -41,7 +41,7 @@ const sections = [
     {
         id: "policy-modifications",
         title: "7. Modifications to Agreement",
-        body: "DinkSync reserves the right to amend court pricing, operational guidelines, and these terms as venue operations evolve. Continued engagement with the booking platform after revisions constitutes full acceptance of the updated terms.",
+        body: "Paddle Hub reserves the right to amend court pricing, operational guidelines, and these terms as venue operations evolve. Continued engagement with the booking platform after revisions constitutes full acceptance of the updated terms.",
     },
 ];
 
@@ -116,11 +116,11 @@ export default function TermsPage() {
                         </p>
                     </div>
                     <a
-                        href="mailto:play@dinksync.com"
+                        href="mailto:support@paddlehub.ph"
                         className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition-colors"
                     >
                         <Mail className="size-3.5" />
-                        play@dinksync.com
+                        support@paddlehub.ph
                     </a>
                 </section>
 

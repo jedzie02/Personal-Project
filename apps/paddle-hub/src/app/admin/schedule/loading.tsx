@@ -57,7 +57,7 @@ export default function AdminScheduleLoading() {
       {/* 4. Schedule Timeline Grid Card */}
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs overflow-hidden">
         <div className="min-w-[820px]">
-          <div className="grid grid-cols-[130px_repeat(4,minmax(170px,1fr))] sm:grid-cols-[165px_repeat(4,1fr)] border-b border-slate-200 dark:border-slate-800 bg-slate-50/ dark:bg-slate-950/">
+          <div className="grid grid-cols-[130px_repeat(4,minmax(170px,1fr))] sm:grid-cols-[165px_repeat(4,1fr)] border-b border-slate-200 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-950/40">
             <div className="p-3.5 border-r border-slate-200 dark:border-slate-800 flex items-center justify-center">
               <Skeleton className="h-4 w-24 bg-slate-200 dark:bg-slate-800" />
             </div>
@@ -72,7 +72,7 @@ export default function AdminScheduleLoading() {
             ))}
           </div>
 
-          <div className="divide-y divide-slate-800">
+          <div className="divide-y divide-slate-200 dark:divide-slate-800">
             {[
               "09:00 AM – 10:00 AM",
               "10:00 AM – 11:00 AM",

@@ -6,13 +6,13 @@ export default function ConfirmBookingSkeleton() {
         <div className="w-full max-w-lg animate-pulse">
             <div className="h-4 w-28 bg-slate-200 dark:bg-slate-800 rounded mb-4" />
             <Card className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden">
-                <CardHeader className="p-6 text-center border-b border-slate-200 dark:border-slate-800 bg-slate-50/ dark:bg-slate-950/ flex flex-col items-center">
+                <CardHeader className="p-6 text-center border-b border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-950/60 flex flex-col items-center">
                     <Skeleton className="size-12 rounded-full mb-2 bg-slate-200 dark:bg-slate-800" />
                     <Skeleton className="h-6 w-48 mb-2 bg-slate-200 dark:bg-slate-800" />
-                    <Skeleton className="h-3 w-64 bg-slate-200/ dark:bg-slate-800/" />
+                    <Skeleton className="h-3 w-64 bg-slate-200/80 dark:bg-slate-800/80" />
                 </CardHeader>
                 <CardContent className="p-6 space-y-4">
-                    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/ dark:bg-slate-950/ p-4 space-y-3">
+                    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-950/50 p-4 space-y-3">
                         <div className="flex justify-between items-center">
                             <Skeleton className="h-4 w-24 bg-slate-200 dark:bg-slate-800" />
                             <Skeleton className="h-4 w-28 bg-slate-200 dark:bg-slate-800" />

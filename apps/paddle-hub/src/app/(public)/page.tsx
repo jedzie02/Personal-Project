@@ -127,7 +127,7 @@ export default async function LandingPage() {
                                 id="about-heading"
                                 className="text-3xl font-extrabold tracking-tight sm:text-4xl text-slate-900 dark:text-white"
                             >
-                                Why players choose the DinkSync courts
+                                Why players choose the Paddle Hub courts
                             </h2>
                             <p className="mt-4 max-w-2xl mx-auto text-base sm:text-lg text-slate-600 dark:text-slate-400">
                                 Pickleball blends tennis, badminton, and table tennis into a fast-paced, high-energy game built for everyone.
@@ -145,7 +145,7 @@ export default async function LandingPage() {
                                 {
                                     icon: <Users className="size-5 text-blue-600 dark:text-blue-400" />,
                                     title: "Social & Community Focused",
-                                    body: "Play doubles or singles. DinkSync courts bring together all ages and skill levels for friendly rallies and open sessions.",
+                                    body: "Play doubles or singles. Paddle Hub courts bring together all ages and skill levels for friendly rallies and open sessions.",
                                     tag: "Open Play",
                                 },
                                 {
@@ -267,25 +267,25 @@ export default async function LandingPage() {
             <footer className="border-t border-slate-200/80 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-sm text-slate-500 dark:text-slate-400">
                 <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
                     <div className="flex flex-col items-center sm:items-start gap-2">
-                        <span className="font-bold text-slate-900 dark:text-white text-base">DinkSync</span>
+                        <span className="font-bold text-slate-900 dark:text-white text-base">Paddle Hub</span>
                         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-4 gap-y-1.5 text-xs text-slate-600 dark:text-slate-400">
                             <span className="flex items-center gap-1.5">
                                 <MapPin className="size-3.5 text-slate-400 shrink-0" />
-                                J.C. Aquino Ave, Butuan City
+                                Philippines
                             </span>
                             <span className="hidden sm:inline text-slate-300 dark:text-slate-700">·</span>
                             <span className="flex items-center gap-1.5">
                                 <Phone className="size-3.5 text-slate-400 shrink-0" />
-                                +63 9171234567
+                                +63 900 000 0000
                             </span>
                             <span className="hidden sm:inline text-slate-300 dark:text-slate-700">·</span>
-                            <a href="mailto:play@dinksync.com" className="flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                            <a href="mailto:support@paddlehub.ph" className="flex items-center gap-1.5 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
                                 <Mail className="size-3.5 text-slate-400 shrink-0" />
-                                play@dinksync.com
+                                support@paddlehub.ph
                             </a>
                         </div>
                         <span className="text-xs text-slate-400 dark:text-slate-500 mt-0.5">
-                            &copy; {new Date().getFullYear()} DinkSync. All rights reserved.
+                            &copy; {new Date().getFullYear()} Paddle Hub. All rights reserved.
                         </span>
                     </div>
                     <nav className="flex gap-6 text-xs sm:text-sm font-medium" aria-label="Footer">

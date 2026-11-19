@@ -7,7 +7,7 @@ export default function PaymentCancelledLoading() {
             <Card className="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 shadow-sm text-center space-y-4">
                 <Skeleton className="size-12 rounded-full mx-auto bg-amber-950/60" />
                 <Skeleton className="h-6 w-44 mx-auto rounded-lg bg-slate-200 dark:bg-slate-800" />
-                <Skeleton className="h-4 w-72 max-w-full mx-auto rounded-md bg-slate-200/ dark:bg-slate-800/" />
+                <Skeleton className="h-4 w-72 max-w-full mx-auto rounded-md bg-slate-200/60 dark:bg-slate-800/60" />
                 <div className="pt-4 flex flex-col sm:flex-row gap-2">
                     <Skeleton className="h-10 flex-1 rounded-xl bg-slate-200 dark:bg-slate-800" />
                     <Skeleton className="h-10 flex-1 rounded-xl bg-blue-900/80" />
