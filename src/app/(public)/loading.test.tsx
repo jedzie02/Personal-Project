@@ -48,6 +48,10 @@ describe("LandingLoading", () => {
         // Must contain quick-slots container
         expect(html).toContain("grid-cols-2 sm:grid-cols-4");
 
+        // Must use light-first warm ivory background token instead of forced dark bg-slate-950
+        expect(html).toContain("flex min-h-screen flex-col bg-background text-foreground");
+        expect(html).not.toContain("flex-col bg-slate-950");
+
         // Landing page MUST NOT contain BookingGridSkeleton
         expect(findElement(tree, BookingGridSkeleton)).toBe(false);
     });

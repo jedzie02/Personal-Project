@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 export default function LandingLoading() {
     return (
-        <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
+        <div className="flex min-h-screen flex-col bg-background text-foreground">
             <Navbar />
 
             <main className="flex-1 flex flex-col">
@@ -18,7 +18,7 @@ export default function LandingLoading() {
                             {/* Left Column: Headline, subtext, CTA buttons, and badges */}
                             <div className="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left space-y-5">
                                 {/* Live Status Badge */}
-                                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-800/70 bg-emerald-950/50 px-3.5 py-1.5 shadow-xs text-xs font-semibold text-emerald-200">
+                                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/80 dark:bg-emerald-950/50 px-3.5 py-1.5 shadow-xs text-xs font-semibold text-emerald-800 dark:text-emerald-200">
                                     <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
                                     <span>Live Today · Open Daily 9:00 AM – 11:00 PM</span>
                                 </div>
@@ -44,7 +44,7 @@ export default function LandingLoading() {
                                     <a href="#about" className="w-full sm:w-auto">
                                         <Button
                                             variant="outline"
-                                            className="w-full sm:w-auto text-base font-semibold px-8 py-6 rounded-full border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-900 transition-all cursor-pointer"
+                                            className="w-full sm:w-auto text-base font-semibold px-8 py-6 rounded-full border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-900 transition-all cursor-pointer"
                                         >
                                             Learn More
                                         </Button>
@@ -72,23 +72,23 @@ export default function LandingLoading() {
 
                         {/* Full-width Quick Slots Skeleton */}
                         <div className="w-full pt-1">
-                            <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 space-y-3 shadow-xs">
+                            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/60 p-4 space-y-3 shadow-xs">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-2">
                                         <Skeleton className="size-4 rounded-full bg-amber-500/80" />
-                                        <Skeleton className="h-4 w-40 bg-slate-800" />
+                                        <Skeleton className="h-4 w-40 bg-slate-200 dark:bg-slate-800" />
                                     </div>
-                                    <Skeleton className="h-3.5 w-24 bg-slate-800" />
+                                    <Skeleton className="h-3.5 w-24 bg-slate-200 dark:bg-slate-800" />
                                 </div>
                                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                                     {[1, 2, 3, 4].map((i) => (
                                         <div
                                             key={i}
-                                            className="flex flex-col gap-1.5 p-3 rounded-xl border border-slate-800 bg-slate-950/60"
+                                            className="flex flex-col gap-1.5 p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60"
                                         >
-                                            <Skeleton className="h-4 w-20 bg-slate-800" />
-                                            <Skeleton className="h-3 w-16 bg-slate-800/70" />
-                                            <Skeleton className="h-3 w-12 bg-blue-900/60 mt-1" />
+                                            <Skeleton className="h-4 w-20 bg-slate-200 dark:bg-slate-800" />
+                                            <Skeleton className="h-3 w-16 bg-slate-200/70 dark:bg-slate-800/70" />
+                                            <Skeleton className="h-3 w-12 bg-blue-100 dark:bg-blue-900/60 mt-1" />
                                         </div>
                                     ))}
                                 </div>

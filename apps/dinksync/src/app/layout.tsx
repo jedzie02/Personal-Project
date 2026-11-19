@@ -20,13 +20,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${poppins.variable} dark h-full antialiased scroll-smooth`}
-      style={{ colorScheme: "dark" }}
+      className={`${poppins.variable} h-full antialiased scroll-smooth`}
+      style={{ colorScheme: "light" }}
     >
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{document.documentElement.classList.add('dark');localStorage.setItem('theme','dark');}catch(e){}})()`,
+            __html: `(function(){try{document.documentElement.classList.remove('dark');localStorage.setItem('theme','light');}catch(e){}})()`,
           }}
         />
       </head>
