@@ -27,7 +27,9 @@ export function getMembershipTier(count: number): { label: string; cls: string; 
 
 function getInitials(name: string | null): string {
     if (!name) return "?";
-    return name.split(" ").map((n) => n[0]).slice(0, 2).join("").toUpperCase();
+    const cleaned = name.replace(/[()[\]]/g, "").trim();
+    if (!cleaned) return "?";
+    return cleaned.split(/\s+/).map((n) => n[0]).filter(Boolean).slice(0, 2).join("").toUpperCase();
 }
 
 interface AdminCustomersPageProps {

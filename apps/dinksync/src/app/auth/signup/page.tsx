@@ -59,6 +59,22 @@ export default function RegisterPage() {
             setLoading(false)
             return
         }
+        if (authData?.user?.id) {
+            try {
+                await supabase.from("profiles").upsert(
+                    {
+                        id: authData.user.id,
+                        full_name: fullName.trim(),
+                        email: email.trim(),
+                        phone: cleanedPhone,
+                        role: "customer",
+                    },
+                    { onConflict: "id" }
+                )
+            } catch {
+                // Profile will also sync on first login/booking if RLS defers pre-confirmation upsert
+            }
+        }
         // Redirect to login with a success message in the query string
         router.push("/auth/login?registered=true")
     }

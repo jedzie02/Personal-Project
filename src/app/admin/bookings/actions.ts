@@ -96,7 +96,7 @@ export async function createAdminBookingAction(
   input: CreateAdminBookingInput
 ): Promise<{ success: boolean; bookingId?: string; error?: string }> {
   try {
-    await requireAdmin();
+    const adminProfile = await requireAdmin();
     const { createClient } = await import("@/lib/supabase/server");
     const { createAdminClient } = await import("@/lib/supabase/admin");
 
@@ -158,19 +158,33 @@ export async function createAdminBookingAction(
 
           if (created) targetCustomerId = created.id;
         }
-      } else if (name && name !== "Walk-in Guest") {
-        const { data: created } = await supabase
+      } else if (name) {
+        const { data: existingByName } = await supabase
           .from("profiles")
-          .insert({
-            full_name: name,
-            phone,
-            role: "customer",
-          })
           .select("id")
-          .single();
+          .eq("full_name", name)
+          .maybeSingle();
 
-        if (created) targetCustomerId = created.id;
+        if (existingByName) {
+          targetCustomerId = existingByName.id;
+        } else {
+          const { data: created } = await supabase
+            .from("profiles")
+            .insert({
+              full_name: name,
+              phone,
+              role: "customer",
+            })
+            .select("id")
+            .single();
+
+          if (created) targetCustomerId = created.id;
+        }
       }
+    }
+
+    if (!targetCustomerId && adminProfile?.id) {
+      targetCustomerId = adminProfile.id;
     }
 
     const isPaid = input.paymentOption === "cash_paid" || input.paymentOption === "gcash_paid";
