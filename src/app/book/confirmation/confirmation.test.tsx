@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
-import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import BookingConfirmationPage from "./page";
+import { getBookingById } from "@/lib/services/booking.service";
 
 vi.mock("@/lib/services/booking.service", () => ({
     getBookingById: vi.fn().mockResolvedValue({
@@ -45,6 +45,7 @@ describe("BookingConfirmationPage", () => {
 
         // Header
         expect(html).toContain("Booking Confirmed!");
+        expect(html).toContain("booking-confetti");
 
         // Payment status banner
         expect(html).toContain("QR Ph Payment Recorded");
@@ -52,5 +53,17 @@ describe("BookingConfirmationPage", () => {
         // Must NOT render input for reference number
         expect(html).not.toContain("Enter 13-digit reference");
         expect(html).not.toContain("name=\"referenceNo\"");
+    });
+
+    it.each(["pending", "cancelled", "completed"] as const)("skips the celebration for a %s booking", async (status) => {
+        const booking = await getBookingById("b-test-1234");
+        if (!booking) throw new Error("Missing booking fixture");
+        vi.mocked(getBookingById).mockResolvedValueOnce({ ...booking, status });
+        const page = await BookingConfirmationPage({
+            searchParams: Promise.resolve({ bookingId: booking.id }),
+        });
+        const html = renderToStaticMarkup(page);
+        expect(html).not.toContain("booking-confetti");
+        expect(html).not.toContain("booking-check");
     });
 });

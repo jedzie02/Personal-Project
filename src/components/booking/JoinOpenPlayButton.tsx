@@ -45,10 +45,10 @@ export default function JoinOpenPlayButton({
                 type="button"
                 disabled={isFull || isPending}
                 onClick={handleJoin}
-                className={`w-full h-9 rounded-full text-xs font-semibold px-4 transition-all cursor-pointer ${
+                className={`w-full h-10 rounded-full text-xs font-extrabold px-4 transition-all cursor-pointer ${
                     isFull
-                        ? "bg-slate-200 dark:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed"
-                        : "bg-blue-600 hover:bg-blue-700 text-white shadow-xs"
+                        ? "bg-slate-200 text-slate-500 cursor-not-allowed"
+                        : "bg-[#0B0F14] hover:bg-[#19222F] text-[#C6F61E] shadow-xs"
                 }`}
             >
                 {isFull ? (

@@ -79,20 +79,20 @@ export function GCashPaymentCard({
     };
 
     return (
-        <div className="space-y-4 rounded-2xl border border-blue-200/80 dark:border-blue-900/60 bg-gradient-to-b from-blue-50/50 to-white dark:from-slate-900/90 dark:to-slate-900 p-5 shadow-xs">
+        <div className="space-y-4 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6 shadow-volt-card">
             {/* Header Badge */}
-            <div className="flex items-center justify-between border-b border-blue-100 dark:border-slate-800 pb-3.5">
-                <div className="flex items-center gap-2">
-                    <div className="flex size-8 items-center justify-center rounded-lg bg-blue-600 text-white shadow-xs">
-                        <QrCode className="size-4" />
+            <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+                <div className="flex items-center gap-2.5">
+                    <div className="flex size-9 items-center justify-center rounded-xl bg-[#0B0F14] text-[#C6F61E] shadow-xs">
+                        <QrCode className="size-4.5" />
                     </div>
                     <div>
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">GCash QR Payment</h3>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">Scan or send directly via GCash app</p>
+                        <h3 className="font-display text-sm font-extrabold text-[#0B0F14]">GCash QR Payment</h3>
+                        <p className="text-xs text-slate-500">Scan or send directly via GCash app</p>
                     </div>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full bg-blue-100 dark:bg-blue-950/60 px-2.5 py-0.5 text-[11px] font-semibold text-blue-800 dark:text-blue-300 border border-blue-200/60 dark:border-blue-900/60">
-                    <ShieldCheck className="size-3 text-blue-600 dark:text-blue-400" />
+                <span className="inline-flex items-center gap-1 rounded-full bg-[#0B0F14] px-3 py-1 text-[11px] font-bold text-[#C6F61E]">
+                    <ShieldCheck className="size-3" />
                     Verified Merchant
                 </span>
             </div>
@@ -269,7 +269,7 @@ export function GCashPaymentCard({
                             <Button
                                 type="submit"
                                 disabled={isSubmitting || !reference.trim()}
-                                className="rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 cursor-pointer disabled:opacity-60 flex items-center justify-center gap-1.5"
+                                className="rounded-full bg-[#0B0F14] hover:bg-[#19222F] text-[#C6F61E] text-xs font-extrabold px-5 py-2 cursor-pointer disabled:opacity-60 flex items-center justify-center gap-1.5"
                             >
                                 {isSubmitting ? (
                                     <>
