@@ -99,32 +99,32 @@ export default function OpenPlaySection({
                 </div>
 
                 {/* 3-Step Rotation Explainer */}
-                <div className="mb-10 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200/80 dark:divide-slate-800 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900/60 p-4 sm:p-5 shadow-2xs">
+                <div className="mb-8 max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 rounded-2xl border border-slate-200 bg-white p-4 shadow-volt-card">
                     <div className="flex items-start gap-3 p-2.5 sm:p-3">
-                        <div className="size-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800/60 flex items-center justify-center shrink-0">
+                        <div className="size-8 rounded-xl bg-[#0B0F14] text-[#C6F61E] flex items-center justify-center shrink-0">
                             <Ticket className="size-4" />
                         </div>
                         <div>
-                            <h2 className="text-xs font-bold text-slate-900 dark:text-white">1. Reserve Online</h2>
-                            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">Lock your paddle spot online by card to guarantee your court time.</p>
+                            <h2 className="font-display text-xs font-extrabold text-[#0B0F14]">1. Reserve Online</h2>
+                            <p className="mt-0.5 text-xs text-slate-600">Lock your paddle spot online to guarantee your court time.</p>
                         </div>
                     </div>
                     <div className="flex items-start gap-3 p-2.5 sm:p-3">
-                        <div className="size-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/60 flex items-center justify-center shrink-0">
+                        <div className="size-8 rounded-xl bg-[#0B0F14] text-[#C6F61E] flex items-center justify-center shrink-0">
                             <RotateCcw className="size-4" />
                         </div>
                         <div>
-                            <h2 className="text-xs font-bold text-slate-900 dark:text-white">2. Paddle-Stack Rotation</h2>
-                            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">Standard games to 11 (win by 2). Rotate after matches so everyone plays.</p>
+                            <h2 className="font-display text-xs font-extrabold text-[#0B0F14]">2. Paddle-Stack Rotation</h2>
+                            <p className="mt-0.5 text-xs text-slate-600">Standard games to 11 (win by 2). Rotate after matches so everyone plays.</p>
                         </div>
                     </div>
                     <div className="flex items-start gap-3 p-2.5 sm:p-3">
-                        <div className="size-8 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 border border-purple-200/80 dark:border-purple-800/60 flex items-center justify-center shrink-0">
+                        <div className="size-8 rounded-xl bg-[#0B0F14] text-[#C6F61E] flex items-center justify-center shrink-0">
                             <Users className="size-4" />
                         </div>
                         <div>
-                            <h2 className="text-xs font-bold text-slate-900 dark:text-white">3. All Levels Welcome</h2>
-                            <p className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">Friendly doubles pairing welcoming both newcomers and seasoned rec players.</p>
+                            <h2 className="font-display text-xs font-extrabold text-[#0B0F14]">3. All Levels Welcome</h2>
+                            <p className="mt-0.5 text-xs text-slate-600">Friendly doubles pairing welcoming both newcomers and seasoned rec players.</p>
                         </div>
                     </div>
                 </div>
@@ -144,7 +144,7 @@ export default function OpenPlaySection({
                         <div className="mt-6 flex justify-center">
                             <Link
                                 href="/book"
-                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition-all cursor-pointer"
+                                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-extrabold bg-[#0B0F14] hover:bg-[#19222F] text-[#C6F61E] shadow-xs transition-all cursor-pointer"
                             >
                                 <span>Book a Private Court</span>
                                 <ArrowRight className="size-3.5" />
@@ -197,11 +197,11 @@ export default function OpenPlaySection({
                                 return (
                                     <div key={dateKey} className="space-y-3.5">
                                         <div className="flex items-center gap-2.5 pt-1">
-                                            <Calendar className="size-4 text-blue-600 dark:text-blue-400 shrink-0" />
-                                            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                            <Calendar className="size-4 text-[#0EA5E9] shrink-0" />
+                                            <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
                                                 {headerLabel}
                                             </h2>
-                                            <div className="flex-1 h-px bg-slate-200/80 dark:bg-slate-800" />
+                                            <div className="flex-1 h-px bg-slate-200" />
                                         </div>
 
                                         <div className="flex flex-col gap-3.5">
@@ -236,8 +236,8 @@ export default function OpenPlaySection({
 
                                                             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-600 dark:text-slate-300">
                                                                 <div className="flex items-center gap-1.5 tabular-nums">
-                                                                    <Clock className="size-3.5 text-blue-600 dark:text-blue-400 shrink-0" />
-                                                                    <span className="font-semibold">
+                                                                    <Clock className="size-3.5 text-[#0EA5E9] shrink-0" />
+                                                                    <span className="font-bold text-[#0B0F14]">
                                                                         {formatTime(session.startTime)} – {formatTime(session.endTime)}
                                                                     </span>
                                                                 </div>

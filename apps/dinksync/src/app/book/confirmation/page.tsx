@@ -71,6 +71,7 @@ export default async function BookingConfirmationPage({
   }
 
   const isCancelled = booking.status === "cancelled";
+  const celebrate = booking.status === "confirmed" && booking.id === bookingId;
   const paymentMethod = booking.paymentMethod || "Cash walk in";
   const isGCash = paymentMethod.toLowerCase().includes("gcash") || paymentMethod.toLowerCase().includes("qr");
   const gcashSettings = isGCash ? await getGCashSettings() : null;
@@ -140,13 +141,27 @@ export default async function BookingConfirmationPage({
       <Navbar />
 
       <main className="flex-1 flex items-center justify-center px-4 py-10 sm:py-14 bg-slate-50/50 dark:bg-slate-950">
-        <Card className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+        <Card className="w-full max-w-lg rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 duration-200">
           {/* Top Celebration or Status Banner */}
           <div className={`p-6 text-center border-b border-slate-100 dark:border-slate-800 ${isCancelled ? "bg-rose-50/50 dark:bg-rose-950/40" : "bg-emerald-50/50 dark:bg-emerald-950/40"}`}>
-            <div className={`inline-flex items-center justify-center size-14 rounded-full mb-3 shadow-xs ${
+            <div className={`relative inline-flex items-center justify-center size-14 rounded-full mb-3 shadow-xs ${
               isCancelled ? "bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-400" : "bg-emerald-100 text-emerald-600 dark:bg-emerald-950 dark:text-emerald-400"
             }`}>
-              {isCancelled ? <XCircle className="size-7" /> : <CheckCircle2 className="size-7" />}
+              {isCancelled ? <XCircle className="size-7" /> : (
+                <CheckCircle2 className={celebrate ? "booking-check size-7" : "size-7"} />
+              )}
+              {celebrate && (
+                <svg aria-hidden="true" viewBox="-56 -56 112 112" className="booking-confetti pointer-events-none absolute size-28 motion-reduce:hidden">
+                  {Array.from({ length: 12 }, (_, i) => (
+                    <g key={i} transform={`rotate(${i * 30 + 15})`}>
+                      <rect x="-2" y="-30" width="4" height={i % 2 ? 5 : 9} rx="1"
+                        fill={["#A3D735", "#16A373", "#C2F05D"][i % 3]}
+                        style={{ animationDelay: `${420 + (i % 4) * 30}ms` }}
+                      />
+                    </g>
+                  ))}
+                </svg>
+              )}
             </div>
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               {isCancelled ? "Reservation Cancelled" : "Booking Confirmed!"}

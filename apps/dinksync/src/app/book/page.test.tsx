@@ -67,7 +67,7 @@ describe("BookPage", () => {
         expect(html).not.toContain("flex-col bg-slate-950");
 
         // 3-step guide
-        expect(html).toContain("Book a court in 3 simple steps");
+        expect(html).toContain("New to booking with us?");
         expect(html).toContain("Select your slot");
         expect(html).toContain("Scan &amp; pay");
         expect(html).toContain("Take the court");

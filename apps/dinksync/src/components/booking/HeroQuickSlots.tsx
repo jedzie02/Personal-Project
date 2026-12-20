@@ -16,17 +16,17 @@ export function HeroLiveStatusBadge({
     const hasOpenSlots = summary.totalOpenSlots > 0;
 
     return (
-        <div className="animate-hero-rise inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-emerald-200/90 dark:border-emerald-800/70 bg-emerald-50/90 dark:bg-emerald-950/50 px-3.5 py-1.5 text-xs font-semibold text-emerald-900 dark:text-emerald-200 shadow-xs">
-            <span className="flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+        <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-bold text-[#17311F] shadow-volt-card">
+            <span className="flex items-center gap-2">
+                <span className="size-2 rounded-full bg-emerald-500" />
                 {hasOpenSlots ? (
                     <span className="tabular-nums">
                         {isTomorrow
-                            ? `Booking Open Tomorrow · ${summary.totalOpenSlots} Open ${summary.totalOpenSlots === 1 ? "Slot" : "Slots"}`
-                            : `Live Today · ${summary.totalOpenSlots} Open ${summary.totalOpenSlots === 1 ? "Slot" : "Slots"}`}
+                            ? `Tomorrow · ${summary.totalOpenSlots} Open ${summary.totalOpenSlots === 1 ? "Slot" : "Slots"}`
+                            : `Live Floor · ${summary.totalOpenSlots} Open ${summary.totalOpenSlots === 1 ? "Slot" : "Slots"} Today`}
                     </span>
                 ) : (
-                    <span>4 Master Courts · Instant GCash &amp; Card Checkout</span>
+                    <span>4 Master Courts · Daily 9 AM – 11 PM</span>
                 )}
             </span>
         </div>
@@ -56,74 +56,71 @@ export default function HeroQuickSlots({
     };
 
     return (
-        <div
-            className="animate-hero-rise mt-6 w-full max-w-4xl lg:max-w-5xl mx-auto rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/90 p-4 sm:p-5 text-left shadow-xs"
-            style={{ animationDelay: "360ms" }}
-        >
+        <div className="mt-6 w-full max-w-6xl mx-auto">
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
                 <div className="flex items-center gap-2">
-                    <span className="flex size-6 items-center justify-center rounded-full bg-blue-50 dark:bg-blue-950/70 text-blue-600 dark:text-blue-400 border border-blue-200/70 dark:border-blue-800/60">
+                    <span className="flex size-7 items-center justify-center rounded-full bg-[#17311F] text-[#C2F05D]">
                         <Zap className="size-3.5" />
                     </span>
-                    <span className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                    <h2 className="text-sm font-display font-extrabold tracking-tight text-[#17311F]">
                         {isTomorrowPreview ? "Next Open Slots Tomorrow" : "Next Open Slots Today"}
-                    </span>
-                    <span className="hidden sm:inline text-xs text-slate-500 dark:text-slate-400">
-                        · Tap any slot to add to your booking cart
+                    </h2>
+                    <span className="hidden sm:inline text-xs text-slate-500 font-medium">
+                        Tap a slot to jump straight into checkout
                     </span>
                 </div>
                 <Link
                     href="/book"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#17311F] hover:text-[#729c3d] transition-colors cursor-pointer"
                 >
                     <span>Full Schedule</span>
                     <ArrowRight className="size-3.5" />
                 </Link>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 {summary.slots.map((slot) => {
                     const badgeClasses =
                         slot.badgeTone === "rose"
-                            ? "bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-800/60"
+                            ? "bg-rose-50 text-rose-700 border-rose-200"
                             : slot.badgeTone === "amber"
-                            ? "bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/60"
-                            : "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60";
+                            ? "bg-amber-50 text-amber-800 border-amber-200"
+                            : "bg-emerald-50 text-emerald-800 border-emerald-200";
 
                     return (
                         <button
                             key={`${slot.date}-${slot.courtId}-${slot.hour}`}
                             type="button"
                             onClick={() => handleSelectQuickSlot(slot)}
-                            className="group flex flex-col justify-between gap-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/60 p-3.5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-500 dark:hover:border-blue-500 hover:bg-blue-50/40 dark:hover:bg-blue-950/30 hover:shadow-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+                            className="group flex flex-col justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 text-left shadow-volt-card transition-all duration-200 hover:-translate-y-0.5 hover:border-[#17311F] hover:bg-[#17311F] hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#17311F]"
                         >
-                            <div className="space-y-1.5 w-full">
+                            <div className="space-y-2 w-full">
                                 <div className="flex items-center justify-between gap-1.5">
                                     <span
-                                        className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold ${badgeClasses}`}
+                                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-bold group-hover:border-[#C2F05D]/30 group-hover:bg-[#C2F05D]/15 group-hover:text-[#C2F05D] transition-colors ${badgeClasses}`}
                                     >
                                         {slot.badgeLabel}
                                     </span>
-                                    <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                                    <span className="text-xs font-bold text-slate-500 group-hover:text-slate-300 tabular-nums">
                                         {slot.courtName}
                                     </span>
                                 </div>
 
-                                <div className="text-sm font-bold text-slate-900 dark:text-white tabular-nums">
+                                <div className="font-display text-base font-extrabold text-[#17311F] group-hover:text-white tabular-nums">
                                     {slot.timeLabel}
                                 </div>
                             </div>
 
-                            <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800/80 w-full">
-                                <div className="text-xs text-slate-600 dark:text-slate-400 tabular-nums">
-                                    <span className="font-bold text-slate-900 dark:text-white">
+                            <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100 group-hover:border-white/10 w-full">
+                                <div className="text-xs text-slate-600 group-hover:text-slate-300 tabular-nums">
+                                    <span className="font-extrabold text-[#17311F] group-hover:text-white">
                                         ₱{slot.hourlyRate}
                                     </span>
-                                    <span>/hr · ₱{slot.splitPerPlayer}/player</span>
+                                    <span>/hr · ₱{slot.splitPerPlayer}/ea</span>
                                 </div>
-                                <span className="inline-flex items-center gap-0.5 text-xs font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform">
-                                    Select
-                                    <ArrowRight className="size-3" />
+                                <span className="inline-flex items-center gap-0.5 text-xs font-extrabold text-[#729c3d] group-hover:text-[#C2F05D] group-hover:translate-x-0.5 transition-all">
+                                    Book
+                                    <ArrowRight className="size-3.5" />
                                 </span>
                             </div>
                         </button>

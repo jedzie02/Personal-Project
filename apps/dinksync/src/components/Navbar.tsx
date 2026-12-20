@@ -395,35 +395,35 @@ export function Navbar() {
     const isActive = activeNav === key;
     return `text-xs px-4 py-1.5 rounded-full transition-all ${
       isActive
-        ? "font-semibold text-slate-900 dark:text-white bg-white dark:bg-slate-800 shadow-2xs"
-        : "font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800/60"
+        ? "font-bold text-[#0B0F14] bg-white shadow-xs"
+        : "font-semibold text-slate-600 hover:text-[#0B0F14] hover:bg-white/70"
     }`;
   };
 
   const getMobileNavLinkClass = (key: NavKey) => {
     const isActive = activeNav === key;
-    return `w-full text-xs py-2 px-3 rounded-xl cursor-pointer transition-colors ${
+    return `w-full text-xs py-2.5 px-3 rounded-xl cursor-pointer transition-colors ${
       isActive
-        ? "font-semibold text-blue-700 dark:text-white bg-blue-50 dark:bg-slate-800"
-        : "font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/60"
+        ? "font-bold text-[#0B0F14] bg-[#C6F61E]/35"
+        : "font-medium text-slate-700 hover:bg-slate-100"
     }`;
   };
 
   return (
-    <header className="flex items-center w-full px-4 sm:px-6 py-3 bg-[#FAF8F5]/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 sticky top-0 z-50">
+    <header className="flex items-center w-full px-4 sm:px-8 py-3 bg-[#F7F8FA]/92 backdrop-blur-md border-b border-slate-200/90 sticky top-0 z-50">
       {/* Left: Brand */}
       <div className="flex-1 flex justify-start">
-        <Link href="/" className="flex items-center gap-2.5 text-xl font-bold tracking-tight text-slate-900 dark:text-white group">
+        <Link href="/" className="flex items-center gap-2.5 text-xl font-display font-extrabold tracking-tight text-[#0B0F14] group">
           <DinkSyncLogoMark
             className="size-9 rounded-xl group-hover:scale-105 transition-transform"
-            svgClassName="size-6"
+            svgClassName="size-5.5"
           />
           <DinkSyncWordmark />
         </Link>
       </div>
 
       {/* Center: Navigation Links */}
-      <nav className="hidden sm:flex items-center gap-1 bg-slate-100/90 dark:bg-slate-900/80 p-1 rounded-full border border-slate-200/80 dark:border-slate-800/80" aria-label="Primary navigation">
+      <nav className="hidden sm:flex items-center gap-1 bg-slate-200/75 p-1 rounded-full border border-slate-200/90" aria-label="Primary navigation">
         <Link
           href="/"
           onClick={handleHomeClick}
@@ -554,10 +554,10 @@ export function Navbar() {
                   fetchUserBookings(profile.userId);
                 }
               }}
-              className="outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2 rounded-full cursor-pointer transition-transform hover:scale-105"
+              className="outline-none focus:ring-2 focus:ring-[#0B0F14] focus:ring-offset-2 rounded-full cursor-pointer transition-transform hover:scale-105"
             >
-              <Avatar className="size-9 sm:size-10 border-2 border-blue-600/20 hover:border-blue-600 transition-colors shadow-xs">
-                <AvatarFallback className="bg-blue-600 text-white font-bold text-xs sm:text-sm tracking-wide">
+              <Avatar className="size-9 sm:size-10 border-2 border-[#0B0F14]/15 hover:border-[#0B0F14] transition-colors shadow-xs">
+                <AvatarFallback className="bg-[#0B0F14] text-[#C6F61E] font-extrabold text-xs sm:text-sm tracking-wide">
                   {initials}
                 </AvatarFallback>
               </Avatar>
@@ -566,27 +566,27 @@ export function Navbar() {
             <DropdownMenuContent
               align="end"
               sideOffset={8}
-              className="w-80 max-w-[calc(100vw-2rem)] p-0 rounded-2xl border border-gray-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl overflow-hidden divide-y divide-gray-100 dark:divide-slate-800"
+              className="w-80 max-w-[calc(100vw-2rem)] p-0 rounded-2xl border border-slate-200 bg-white shadow-volt-elevated overflow-hidden divide-y divide-slate-100"
             >
               {/* 1. User Details Header */}
-              <div className="p-4 bg-slate-50/70 dark:bg-slate-950/50">
+              <div className="p-4 bg-[#F7F8FA]">
                 <div className="flex items-center gap-3">
-                  <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 font-bold text-sm shadow-2xs">
+                  <div className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#0B0F14] text-[#C6F61E] font-extrabold text-sm shadow-2xs">
                     {initials}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-bold text-sm text-gray-900 dark:text-white truncate">
+                    <p className="font-bold text-sm text-[#0B0F14] truncate">
                       {profile.fullName || "Guest"}
                     </p>
                     {profile.email && (
-                      <p className="text-xs text-gray-500 dark:text-slate-400 truncate mt-0.5 flex items-center gap-1">
-                        <Mail className="size-3 text-gray-400 shrink-0" />
+                      <p className="text-xs text-slate-500 truncate mt-0.5 flex items-center gap-1">
+                        <Mail className="size-3 text-slate-400 shrink-0" />
                         <span className="truncate">{profile.email}</span>
                       </p>
                     )}
                     {profile.phoneNumber && (
-                      <p className="text-xs font-semibold text-blue-600 dark:text-blue-400 mt-1 flex items-center gap-1">
-                        <Phone className="size-3 text-blue-500 shrink-0" />
+                      <p className="text-xs font-semibold text-[#0B0F14] mt-1 flex items-center gap-1 tabular-nums">
+                        <Phone className="size-3 text-[#0EA5E9] shrink-0" />
                         <span>{profile.phoneNumber}</span>
                       </p>
                     )}
@@ -602,7 +602,7 @@ export function Navbar() {
                         setPhoneInput(elevenDigits);
                         setIsEditingPhone((prev) => !prev);
                       }}
-                      className="mt-1 text-xs font-medium text-blue-600 dark:text-blue-400 hover:underline cursor-pointer"
+                      className="mt-1 text-xs font-semibold text-[#0284C7] hover:underline cursor-pointer"
                     >
                       {isEditingPhone
                         ? "Cancel"
@@ -633,7 +633,7 @@ export function Navbar() {
                           type="submit"
                           size="sm"
                           disabled={savingPhone || phoneInput.length !== 11}
-                          className="h-7 px-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
+                          className="h-7 px-2.5 rounded-lg bg-[#0B0F14] hover:bg-[#1B2330] text-[#C6F61E] text-xs font-bold cursor-pointer"
                         >
                           {savingPhone ? "..." : "Save"}
                         </Button>
@@ -648,13 +648,13 @@ export function Navbar() {
                 <div className="flex items-center justify-between mb-3">
                   <Link
                     href="/bookings"
-                    className="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 flex items-center gap-1.5 transition-colors group"
+                    className="text-xs font-bold uppercase tracking-wider text-slate-700 hover:text-[#0B0F14] flex items-center gap-1.5 transition-colors group"
                   >
-                    <Calendar className="size-3.5 text-blue-600 group-hover:scale-110 transition-transform" />
+                    <Calendar className="size-3.5 text-[#0EA5E9] group-hover:scale-110 transition-transform" />
                     <span>My Bookings</span>
-                    <ChevronRight className="size-3 text-gray-400 group-hover:text-blue-600 transition-colors" />
+                    <ChevronRight className="size-3 text-slate-400 group-hover:text-[#0B0F14] transition-colors" />
                   </Link>
-                  <span className="text-xs font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 px-2 py-0.5 rounded-full border border-blue-100 dark:border-blue-900/60">
+                  <span className="text-xs font-bold bg-[#0B0F14] text-[#C6F61E] px-2.5 py-0.5 rounded-full tabular-nums">
                     {bookings.length} upcoming
                   </span>
                 </div>
@@ -743,15 +743,15 @@ export function Navbar() {
             </DropdownMenuContent>
           </DropdownMenu>
         ) : (
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2">
             <Link href="/auth/login">
-              <Button variant="ghost" size="sm" className="text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 px-3 rounded-full">
+              <Button variant="ghost" size="sm" className="text-xs sm:text-sm font-semibold text-slate-700 hover:text-[#0B0F14] hover:bg-slate-200/70 px-3 rounded-full cursor-pointer">
                 Sign in
               </Button>
             </Link>
-            <Link href="/auth/signup">
-              <Button size="sm" className="bg-blue-600 text-white hover:bg-blue-700 rounded-full px-4 text-xs font-semibold shadow-xs hover:shadow-sm transition-all cursor-pointer">
-                Sign up
+            <Link href="/book">
+              <Button size="sm" className="bg-[#0B0F14] text-[#C6F61E] hover:bg-[#19212D] rounded-full px-4 text-xs font-extrabold shadow-xs hover:shadow-sm transition-all cursor-pointer">
+                Book a Court
               </Button>
             </Link>
           </div>

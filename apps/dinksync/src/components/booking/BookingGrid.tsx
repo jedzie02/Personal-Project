@@ -345,7 +345,7 @@ export default function BookingGrid({
                     <button
                         type="button"
                         onClick={() => router.push(`/book?date=${nextDayISO}#book-a-court`)}
-                        className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm transition-all shadow-md hover:shadow-blue-500/20 flex items-center gap-2 cursor-pointer"
+                        className="px-5 py-2.5 rounded-full bg-[#17311F] hover:bg-[#29452F] text-[#C2F05D] font-extrabold text-xs sm:text-sm transition-all shadow-volt-card flex items-center gap-2 cursor-pointer"
                     >
                         Check Next Day ({nextDayISO}) →
                     </button>
@@ -370,31 +370,33 @@ export default function BookingGrid({
         <div className={`w-full space-y-3 ${selectedSlots.length > 0 ? "pb-28" : ""}`}>
             {/* First-time player quick onboarding guide */}
             {showGuide && (
-                <div className="flex items-center justify-between p-3.5 rounded-xl border border-blue-100 dark:border-blue-900/60 bg-blue-50/70 dark:bg-blue-950/40 text-xs text-blue-950 dark:text-blue-200 transition-all shadow-xs animate-in fade-in">
+                <div className="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 bg-white text-xs text-[#17311F] transition-all shadow-volt-card">
                     <div className="flex items-center gap-2.5">
-                        <span className="size-6 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0 font-bold text-xs shadow-xs">
-                            ✓
+                        <span className="size-6 rounded-full bg-[#17311F] text-[#C2F05D] flex items-center justify-center shrink-0 font-bold text-xs">
+                            <Check className="size-3.5 stroke-[3]" />
                         </span>
                         <span>
-                            <strong>First time booking?</strong> Select any open green slot below to inspect court details and reserve your game in seconds.
+                            <strong>Quick tip:</strong> Tap one or more open slots below to lock your court and check out with GCash.
                         </span>
                     </div>
                     <button
                         type="button"
                         onClick={dismissGuide}
-                        className="text-xs text-blue-700 dark:text-blue-300 hover:text-blue-900 dark:hover:text-blue-100 font-semibold px-2.5 py-1 rounded-md hover:bg-blue-100/60 dark:hover:bg-blue-900/50 cursor-pointer ml-2 shrink-0 transition-colors"
+                        className="text-xs text-slate-600 hover:text-[#17311F] font-bold px-2.5 py-1 rounded-full hover:bg-slate-100 cursor-pointer ml-2 shrink-0 transition-colors"
                     >
                         Got it
                     </button>
                 </div>
             )}
 
-            <div className="w-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-                {/* Header Title & Mobile Court Switcher */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 sm:p-4 border-b border-slate-100 dark:border-slate-800 gap-3">
+            <div className="w-full bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-volt-card">
+                {/* Header Title & Court Switcher */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between p-4 sm:p-5 border-b border-slate-100 gap-3">
                     <div className="flex items-center gap-2.5">
-                        <Clock className="w-5 h-5 text-blue-500 dark:text-blue-400" />
-                        <h2 className="text-lg font-bold text-gray-900 dark:text-white">Available Times</h2>
+                        <span className="flex size-8 items-center justify-center rounded-xl bg-[#17311F] text-[#C2F05D]">
+                            <Clock className="w-4 h-4" />
+                        </span>
+                        <h2 className="font-display text-lg font-extrabold text-[#17311F]">Available Times</h2>
                     </div>
 
                     {/* Court Switcher (Pills on Mobile & Desktop) */}
@@ -403,10 +405,10 @@ export default function BookingGrid({
                             type="button"
                             onClick={() => setMobileCourtFilter("all")}
                             style={{ touchAction: "manipulation" }}
-                            className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                            className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                                 mobileCourtFilter === "all"
-                                    ? "bg-blue-600 text-white shadow-xs"
-                                    : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+                                    ? "bg-[#17311F] text-[#C2F05D] shadow-xs"
+                                    : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                             }`}
                         >
                             All Courts
@@ -417,10 +419,10 @@ export default function BookingGrid({
                                 type="button"
                                 onClick={() => setMobileCourtFilter(c.id)}
                                 style={{ touchAction: "manipulation" }}
-                                className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                                className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
                                     mobileCourtFilter === c.id
-                                        ? "bg-blue-600 text-white shadow-xs"
-                                        : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+                                        ? "bg-[#729c3d] text-white shadow-xs"
+                                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
                                 }`}
                             >
                                 {c.name}
@@ -431,9 +433,9 @@ export default function BookingGrid({
 
                 {/* Mobile horizontal swipe helper hint */}
                 {mobileCourtFilter === "all" && activeCourts.length > 1 && (
-                    <div className="sm:hidden px-3.5 py-1.5 bg-blue-50/60 dark:bg-blue-950/30 text-xs text-blue-700 dark:text-blue-300 flex items-center justify-between border-b border-blue-100/60 dark:border-blue-900/40">
-                        <span>Swipe sideways to view all {activeCourts.length} courts</span>
-                        <span aria-hidden="true">👉</span>
+                    <div className="sm:hidden px-4 py-1.5 bg-[#F7F7F0] text-xs text-slate-600 font-medium flex items-center justify-between border-b border-slate-100">
+                        <span>Swipe sideways to view all {activeCourts.length} courts, or tap a court pill above</span>
+                        <ChevronRight className="size-3.5 text-slate-400 shrink-0" />
                     </div>
                 )}
 
@@ -499,7 +501,7 @@ export default function BookingGrid({
                             <button
                                 type="button"
                                 onClick={() => setShowPassed((prev) => !prev)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/50 transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold text-[#17311F] hover:bg-slate-200/70 transition-colors cursor-pointer"
                             >
                                 <span>{showPassed ? "Hide passed times" : "Show passed times"}</span>
                                 <ChevronRight className={`size-3 transition-transform ${showPassed ? "-rotate-90" : "rotate-90"}`} />
@@ -588,22 +590,21 @@ export default function BookingGrid({
             </div>
             </div>
 
-            {/* Floating Cart Bar */}
+            {/* Floating Cart Bar — Court Volt Carbon & Electric Volt */}
             {selectedSlots.length > 0 && (
                 <div
-                    className="fixed bottom-0 left-0 right-0 z-40 flex justify-center pointer-events-none px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:pb-4"
-                    style={{ animation: "slideUp 250ms ease-out" }}
+                    className="fixed bottom-0 left-0 right-0 z-40 flex justify-center pointer-events-none px-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] sm:pb-4 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-5 duration-250 ease-out"
                 >
-                    <div className="w-full max-w-2xl pointer-events-auto rounded-2xl border border-blue-200/70 dark:border-blue-900/80 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md shadow-2xl ring-1 ring-blue-500/10 dark:ring-blue-400/10 overflow-hidden">
+                    <div className="w-full max-w-2xl pointer-events-auto rounded-2xl border border-white/15 bg-[#17311F]/96 text-white backdrop-blur-md shadow-volt-elevated overflow-hidden">
                         {/* Slot Pills */}
-                        <div className="px-3 sm:px-4 pt-2.5 pb-2 flex items-center gap-1.5 overflow-x-auto scrollbar-none border-b border-slate-100 dark:border-slate-800">
+                        <div className="px-3 sm:px-4 pt-2.5 pb-2 flex items-center gap-1.5 overflow-x-auto scrollbar-none border-b border-white/10">
                             {sortedSlots.map((slot) => (
                                 <span
                                     key={`${slot.courtId}-${slot.hour}`}
-                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-blue-600 text-white shadow-xs shrink-0"
+                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold bg-[#C2F05D]/18 text-[#C2F05D] ring-1 ring-[#C2F05D]/30 shrink-0 tabular-nums"
                                 >
                                     {slot.courtName}
-                                    <span className="opacity-80">
+                                    <span className="text-white/90 font-semibold">
                                         {formatAMPM(slot.hour)}–{formatAMPM(slot.endHour)}
                                     </span>
                                     <button
@@ -616,7 +617,7 @@ export default function BookingGrid({
                                                 )
                                             )
                                         }
-                                        className="ml-0.5 rounded-full p-0.5 hover:bg-white/20 transition-colors cursor-pointer"
+                                        className="ml-0.5 rounded-full p-0.5 hover:bg-white/15 transition-colors cursor-pointer"
                                     >
                                         <svg className="size-2.5" viewBox="0 0 10 10" fill="none">
                                             <path d="M1 1l8 8M9 1l-8 8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/>
@@ -627,17 +628,17 @@ export default function BookingGrid({
                         </div>
 
                         {/* Summary Row */}
-                        <div className="px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2 sm:gap-3">
+                        <div className="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
                             {/* Slot count + total + 4-player split */}
                             <div className="flex flex-col sm:flex-row sm:items-baseline gap-0.5 sm:gap-2 min-w-0">
-                                <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
+                                <span className="text-xs font-bold text-slate-300 truncate">
                                     {selectedSlots.length} {selectedSlots.length === 1 ? "Slot" : "Slots"}
                                 </span>
                                 <div className="flex items-baseline gap-2 flex-wrap">
-                                    <span className="text-base sm:text-lg font-bold text-blue-600 dark:text-blue-400 tabular-nums">
+                                    <span className="font-display text-lg sm:text-xl font-extrabold text-white tabular-nums">
                                         ₱{cartTotal.toLocaleString("en-PH", { minimumFractionDigits: 2 })}
                                     </span>
-                                    <span className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                                    <span className="text-xs font-medium text-slate-400 tabular-nums">
                                         (₱{Math.ceil(cartTotal / 4).toLocaleString("en-PH")}/player for 4)
                                     </span>
                                 </div>
@@ -648,7 +649,7 @@ export default function BookingGrid({
                                 <button
                                     type="button"
                                     onClick={() => setSelectedSlots([])}
-                                    className="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 transition-colors cursor-pointer"
+                                    className="p-2.5 rounded-full border border-white/15 bg-white/8 text-slate-300 hover:text-rose-400 hover:border-rose-400/40 transition-colors cursor-pointer"
                                     title="Clear all selected slots"
                                     aria-label="Clear all slots"
                                 >
@@ -658,9 +659,9 @@ export default function BookingGrid({
                                 <button
                                     type="button"
                                     onClick={handleProceedCart}
-                                    className="flex items-center gap-1 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm cursor-pointer whitespace-nowrap"
+                                    className="flex items-center gap-1 px-4 sm:px-5 py-2.5 rounded-full bg-[#C2F05D] hover:bg-[#d0f47c] text-[#17311F] text-xs sm:text-sm font-extrabold transition-colors shadow-sm cursor-pointer whitespace-nowrap"
                                 >
-                                    <span>Review & Book</span>
+                                    <span>Review &amp; Book</span>
                                     <span className="hidden xs:inline">({selectedSlots.length})</span>
                                     <ChevronRight className="size-3.5 sm:size-4" />
                                 </button>
@@ -669,38 +670,6 @@ export default function BookingGrid({
                     </div>
                 </div>
             )}
-
-            {/* Bottom sheet animations */}
-            <style>{`
-                @keyframes scaleIn {
-                    from {
-                        opacity: 0;
-                        transform: scale(0.95);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: scale(1);
-                    }
-                }
-                @keyframes fadeIn {
-                    from {
-                        opacity: 0;
-                    }
-                    to {
-                        opacity: 1;
-                    }
-                }
-                @keyframes slideUp {
-                    from {
-                        opacity: 0;
-                        transform: translateY(20px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                    }
-                }
-            `}</style>
         </div>
     );
 }
@@ -840,6 +809,7 @@ function CellContent({
             return (
                 <button
                     type="button"
+                    aria-pressed={isSelected}
                     onClick={() => {
                         onSelectSlot({
                             courtId: cell.courtId,
@@ -848,29 +818,29 @@ function CellContent({
                         });
                     }}
                     className={cn(
-                        "w-full h-full min-h-[44px] rounded-[14px] flex flex-col items-center justify-center transition-all duration-200 cursor-pointer",
+                        "w-full h-full min-h-[44px] rounded-[14px] flex flex-col items-center justify-center transition-colors duration-150 cursor-pointer",
                         isCompact ? "py-1 px-1 sm:px-1.5" : "py-1.5 px-2",
                         isSelected
-                            ? "bg-blue-600 dark:bg-blue-600 text-white border-2 border-blue-600 dark:border-blue-500 shadow-xs"
-                            : "bg-blue-50/50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 hover:bg-blue-500 dark:hover:bg-blue-600 hover:border-blue-500 dark:hover:border-blue-600 group/cell"
+                            ? "slot-selected bg-[#17311F] text-white border-2 border-[#17311F] shadow-volt-card"
+                            : "bg-[#F7F7F0] border border-slate-200 hover:bg-[#17311F] hover:border-[#17311F] group/cell"
                     )}
                 >
                     {isSelected ? (
-                        <div className="flex flex-col items-center justify-center font-bold text-white animate-in zoom-in-95 duration-150 leading-tight">
-                            <div className={cn("flex items-center", isCompact ? "gap-0.5 text-[11px]" : "gap-1 text-xs")}>
+                        <div className="flex flex-col items-center justify-center font-extrabold leading-tight">
+                            <div className={cn("flex items-center text-[#C2F05D]", isCompact ? "gap-0.5 text-[11px]" : "gap-1 text-xs")}>
                                 <Check className={cn(isCompact ? "size-3 stroke-[3]" : "size-3.5 stroke-[3]")} />
                                 <span>Selected</span>
                             </div>
-                            <span className={cn("font-semibold text-blue-100 tabular-nums mt-0.5", isCompact ? "text-[10px]" : "text-[11px]")}>
+                            <span className={cn("font-bold text-white tabular-nums mt-0.5", isCompact ? "text-[10px]" : "text-[11px]")}>
                                 ₱{slotRate}
                             </span>
                         </div>
                     ) : (
                         <div className="flex flex-col items-center justify-center leading-tight">
-                            <span className={cn("font-semibold text-blue-600 dark:text-blue-400 capitalize group-hover/cell:text-white transition-colors duration-200", isCompact ? "text-xs" : "text-sm")}>
+                            <span className={cn("font-bold text-[#17311F] capitalize group-hover/cell:text-[#C2F05D] transition-colors duration-150", isCompact ? "text-xs" : "text-sm")}>
                                 Available
                             </span>
-                            <span className={cn("font-semibold text-blue-500/80 dark:text-blue-300/90 group-hover/cell:text-blue-100 tabular-nums mt-0.5 transition-colors duration-200", isCompact ? "text-[10px]" : "text-[11px]")}>
+                            <span className={cn("font-bold text-slate-600 group-hover/cell:text-white tabular-nums mt-0.5 transition-colors duration-150", isCompact ? "text-[10px]" : "text-[11px]")}>
                                 ₱{slotRate}
                             </span>
                         </div>
