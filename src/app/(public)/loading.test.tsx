@@ -43,14 +43,16 @@ describe("LandingLoading", () => {
         // Must contain 2-column desktop grid
         expect(html).toContain("lg:grid-cols-12");
 
-        // Must contain the static headline
-        expect(html).toContain("Dink. Rally.");
-
-        // Must contain the simulator card container
-        expect(html).toContain("rounded-3xl");
-
-        // Must contain quick-slots container
-        expect(html).toContain("grid-cols-2 sm:grid-cols-4");
+        expect(html).toContain("Find your people.");
+        expect(html).toContain("Then find your court.");
+        expect(html).not.toContain("Dink. Rally.");
+        expect(html).toContain('href="/book"');
+        expect(html).toContain('href="/open-play"');
+        expect(html).toContain("Courts &amp; live openings");
+        expect(html).toContain("Checking live openings");
+        expect(html).not.toContain("₱");
+        expect(html).not.toContain("rally-flight");
+        expect(html).toContain("grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4");
 
         // Must use light-first warm ivory background token instead of forced dark bg-slate-950
         expect(html).toContain("flex min-h-screen flex-col bg-background text-foreground");

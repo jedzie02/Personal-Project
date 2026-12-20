@@ -35,6 +35,7 @@ export default function HeroCourtRally({
                   { id: "c4", name: "Court 4", hourly_rate: 400, status: "Available" },
               ];
 
+    const loading = !summary;
     const fastestSlot = summary?.slots?.[0];
     const rallyCourt = displayCourts.find((court) => court.id === fastestSlot?.courtId)
         ?? displayCourts.find((court) => !court.status || court.status === "Available");
@@ -42,8 +43,8 @@ export default function HeroCourtRally({
 
     return (
         <div
-            className={`animate-hero-rise mx-auto w-full max-w-xl rounded-3xl bg-[#17311F] bg-court-grid p-5 sm:p-6 text-white shadow-volt-elevated ring-1 ring-white/10 ${className}`}
-            style={{ animationDelay: "180ms" }}
+            aria-busy={loading}
+            className={`mx-auto w-full max-w-xl rounded-3xl bg-[#17311F] bg-court-grid p-5 sm:p-6 text-white shadow-volt-elevated ring-1 ring-white/10 ${className}`}
         >
             {/* Header */}
             <div className="flex items-center justify-between gap-3 pb-4 mb-4 border-b border-white/10">
@@ -86,6 +87,7 @@ export default function HeroCourtRally({
                     return (
                         <Link
                             key={court.id}
+                            inert={loading}
                             href={href}
                             className="group relative rounded-2xl p-3 overflow-hidden transition-transform duration-200 motion-safe:hover:-translate-y-0.5 ring-1 ring-white/15"
                             style={{ background: COURT_GRADIENTS[idx % COURT_GRADIENTS.length] }}
@@ -97,7 +99,7 @@ export default function HeroCourtRally({
                                 <line x1="118" y1="4" x2="118" y2="72" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" />
                                 <line x1="4" y1="38" x2="62" y2="38" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" />
                                 <line x1="118" y1="38" x2="176" y2="38" stroke="rgba(255,255,255,0.4)" strokeWidth="1.2" />
-                                {court === rallyCourt && !isMaint && !isUnavail && (
+                                {!loading && court === rallyCourt && !isMaint && !isUnavail && (
                                     <g transform="translate(144 26)">
                                         <g stroke="#DFFF96" strokeWidth="1.2" opacity="0.9">
                                             <circle className="rally-impact" r="6" />
@@ -113,15 +115,25 @@ export default function HeroCourtRally({
                                     </g>
                                 )}
                             </svg>
-                            <div className="flex items-center justify-between gap-1.5 mt-2">
-                                <div className="min-w-0">
-                                    <div className="text-xs font-extrabold text-white truncate">{court.name}</div>
-                                    <div className="text-[11px] font-semibold text-white/75 tabular-nums">₱{court.hourly_rate}/hr</div>
+                            {loading ? (
+                                <div aria-hidden="true" className="mt-2 flex h-8 items-center justify-between gap-1.5 motion-safe:animate-pulse">
+                                    <div className="w-2/5 space-y-1.5">
+                                        <div className="h-3 rounded bg-white/30" />
+                                        <div className="h-2 w-3/4 rounded bg-white/20" />
+                                    </div>
+                                    <div className="h-5 w-1/3 rounded-full bg-white/20" />
                                 </div>
-                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 tabular-nums ${badgeStyle}`}>
-                                    {badgeLabel}
-                                </span>
-                            </div>
+                            ) : (
+                                <div className="flex items-center justify-between gap-1.5 mt-2">
+                                    <div className="min-w-0">
+                                        <div className="text-xs font-extrabold text-white truncate">{court.name}</div>
+                                        <div className="text-[11px] font-semibold text-white/75 tabular-nums">₱{court.hourly_rate}/hr</div>
+                                    </div>
+                                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 tabular-nums ${badgeStyle}`}>
+                                        {badgeLabel}
+                                    </span>
+                                </div>
+                            )}
                         </Link>
                     );
                 })}
@@ -137,7 +149,7 @@ export default function HeroCourtRally({
                 className="mt-4 w-full py-3 px-4 rounded-2xl bg-[#C2F05D] hover:bg-[#d0f47c] text-[#17311F] text-xs font-extrabold flex items-center justify-between gap-2 transition-colors"
             >
                 <span className="truncate tabular-nums">
-                    {fastestSlot
+                    {loading ? "View Live Schedule" : fastestSlot
                         ? `Fastest slot: ${fastestSlot.courtName} · ${fastestSlot.timeLabel}`
                         : "Open Daily 9:00 AM – 11:00 PM · View Live Schedule"}
                 </span>
